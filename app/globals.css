@@ -1,0 +1,342 @@
+:root {
+  color-scheme: dark;
+  font-family: "Playfair Display", "Times New Roman", serif;
+  background-color: #020203;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 18, 27, 0.85), #050506 62%, #010102 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7f4ef;
+  letter-spacing: 0.04em;
+}
+
+.page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, rgba(43, 32, 25, 0.28), rgba(4, 4, 6, 0.9) 58%, #000 100%);
+  overflow: hidden;
+}
+
+.logo-scene {
+  width: min(88vmin, 620px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sceneFade 2.6s ease forwards;
+  opacity: 0;
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+}
+
+.halo {
+  opacity: 0;
+  animation: haloReveal 4s ease 1.2s forwards;
+}
+
+.gold-ring {
+  fill: none;
+  stroke: url(#hair-gradient);
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 22px rgba(255, 204, 140, 0.35));
+  stroke-dasharray: 1260;
+  stroke-dashoffset: 1260;
+  animation: ringReveal 3.6s ease forwards;
+}
+
+.hair-group {
+  opacity: 0;
+  animation: hairReveal 3.2s ease 0.8s forwards;
+}
+
+.hair-strand {
+  fill: none;
+  stroke: url(#hair-gradient);
+  stroke-width: 10;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 30px rgba(240, 200, 115, 0.25));
+  animation: hairSway 8s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+.hair-strand:nth-of-type(2) {
+  animation-delay: 1.4s;
+}
+
+.hair-strand:nth-of-type(3) {
+  animation-delay: 2.2s;
+}
+
+.comb rect {
+  fill: url(#metal-silver);
+  opacity: 0;
+  animation: combReveal 2.8s ease forwards;
+  transform-origin: 50% 50%;
+}
+
+.scissors .scissor-ring,
+.scissors .scissor-blade,
+.scissors .pivot {
+  fill: url(#metal-silver);
+  opacity: 0;
+  animation: shimmer 6.2s ease-in-out infinite;
+  animation-delay: 1.6s;
+}
+
+.scissors .pivot {
+  animation-delay: 2.1s;
+}
+
+.scissors {
+  filter: drop-shadow(0 0 22px rgba(180, 194, 215, 0.22));
+  animation: bladesReveal 2.8s ease 1s forwards;
+  opacity: 0;
+}
+
+.brand {
+  font-size: 52px;
+  text-anchor: middle;
+  fill: #f6e7c3;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0;
+  animation: brandGlow 6s ease-in-out infinite;
+  animation-delay: 1.8s;
+}
+
+.tagline {
+  font-size: 16px;
+  text-anchor: middle;
+  fill: rgba(240, 227, 195, 0.75);
+  letter-spacing: 0.55em;
+  opacity: 0;
+  animation: taglineFade 3.6s ease 2.4s forwards;
+}
+
+@keyframes sceneFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes haloReveal {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes ringReveal {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1260;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hairReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hairSway {
+  0% {
+    transform: rotate(-1deg) translateX(0);
+  }
+  25% {
+    transform: rotate(1.2deg) translateX(1.5px);
+  }
+  50% {
+    transform: rotate(-0.8deg) translateX(-1.5px);
+  }
+  75% {
+    transform: rotate(1deg) translateX(1px);
+  }
+  100% {
+    transform: rotate(-1deg) translateX(0);
+  }
+}
+
+@keyframes combReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bladesReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) rotate(26deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(18deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0;
+    filter: brightness(1) drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    filter: brightness(1.3) drop-shadow(0 0 16px rgba(255, 255, 255, 0.35));
+  }
+  70% {
+    filter: brightness(1.05) drop-shadow(0 0 8px rgba(215, 223, 235, 0.25));
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.2) drop-shadow(0 0 14px rgba(199, 214, 230, 0.32));
+  }
+}
+
+@keyframes brandGlow {
+  0% {
+    opacity: 0;
+    text-shadow: 0 0 0 rgba(252, 226, 170, 0.0);
+  }
+  30% {
+    opacity: 1;
+  }
+  50% {
+    text-shadow: 0 0 34px rgba(252, 217, 140, 0.45), 0 0 70px rgba(255, 226, 175, 0.22);
+  }
+  75% {
+    text-shadow: 0 0 16px rgba(252, 217, 140, 0.34);
+  }
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 28px rgba(252, 217, 140, 0.38);
+  }
+}
+
+@keyframes taglineFade {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.75em;
+  }
+  100% {
+    opacity: 0.72;
+    letter-spacing: 0.55em;
+  }
+}
+
+.brand,
+.gold-ring,
+.hair-group,
+.scissors,
+.comb {
+  animation-duration: 6s;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 190, 100, 0.1), transparent 60%);
+  opacity: 0;
+  animation: ambientPulse 6s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes ambientPulse {
+  0% {
+    opacity: 0.02;
+  }
+  50% {
+    opacity: 0.18;
+  }
+  100% {
+    opacity: 0.02;
+  }
+}
+
+.hair-group {
+  animation: hairReveal 3.2s ease 0.8s forwards, hairPulse 6s ease-in-out 2s infinite;
+}
+
+@keyframes hairPulse {
+  0% {
+    filter: drop-shadow(0 0 22px rgba(240, 210, 140, 0.12));
+  }
+  50% {
+    filter: drop-shadow(0 0 38px rgba(252, 226, 170, 0.28));
+  }
+  100% {
+    filter: drop-shadow(0 0 22px rgba(240, 210, 140, 0.12));
+  }
+}
+
+.gold-ring {
+  animation: ringReveal 3.6s ease forwards, ringPulse 6s ease-in-out 2s infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    filter: drop-shadow(0 0 16px rgba(255, 206, 150, 0.18));
+  }
+  50% {
+    filter: drop-shadow(0 0 32px rgba(255, 210, 140, 0.36));
+  }
+  100% {
+    filter: drop-shadow(0 0 18px rgba(255, 206, 150, 0.2));
+  }
+}
+
+.brand {
+  animation: brandGlow 6s ease-in-out 1.8s infinite;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 212, 138, 0.08), transparent 70%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: ambientPulse 8s ease-in-out 1.8s infinite;
+}
